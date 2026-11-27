@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.iml
 .gradle
 /local.properties
@@ -13,3 +14,29 @@
 .externalNativeBuild
 .cxx
 local.properties
+=======
+# Android Studio
+*.iml
+.idea/
+.DS_Store
+
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# Configuration locale
+local.properties
+
+# Fichiers de compilation Android
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Clés privées et configurations sensibles
+*.jks
+*.keystore
+google-services.json
+>>>>>>> 63dacd7f6f6decb940e6e033eea287f03b2f50ac

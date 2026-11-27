@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
+<<<<<<< HEAD
     <bytecodeTargetLevel target="25" />
+=======
+    <bytecodeTargetLevel target="11" />
+>>>>>>> 63dacd7f6f6decb940e6e033eea287f03b2f50ac
   </component>
 </project>
