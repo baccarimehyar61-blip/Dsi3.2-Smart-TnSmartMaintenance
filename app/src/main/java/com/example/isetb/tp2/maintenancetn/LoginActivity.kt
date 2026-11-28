@@ -20,22 +20,22 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        val etUsername = findViewById<EditText>(R.id.etUsername)
-        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val name = findViewById<EditText>(R.id.etUsername)
+        val pswd = findViewById<EditText>(R.id.etPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
-        val btnGoToSignUp = findViewById<Button>(R.id.btnGoToSignUp)
+        val btnSignUp = findViewById<Button>(R.id.btnGoToSignUp)
 
-        btnGoToSignUp.setOnClickListener {
+        btnSignUp.setOnClickListener {
             val intent = Intent(this, SignUpActivity::class.java)
             startActivity(intent)
         }
 
         btnLogin.setOnClickListener {
 
-            val username = etUsername.text.toString().trim()
-            val password = etPassword.text.toString()
+            val username = name.text.toString().trim()
+            val mdp = pswd.text.toString()
 
-            if (username.isEmpty() || password.isEmpty()) {
+            if (username.isEmpty() || mdp.isEmpty()) {
 
                 Toast.makeText(this, "Remplis tous les champs", Toast.LENGTH_SHORT).show()
 
@@ -43,7 +43,7 @@ class LoginActivity : AppCompatActivity() {
 
                 val json = JSONObject().apply {
                     put("email", username)
-                    put("mdp", password)
+                    put("mdp", mdp)
                 }
 
                 val requestBody = json.toString().toRequestBody(
@@ -70,7 +70,7 @@ class LoginActivity : AppCompatActivity() {
 
                                     if (role.isEmpty()) {
 
-                                        Toast.makeText(this@LoginActivity, "Role is missing", Toast.LENGTH_LONG).show()
+                                        Toast.makeText(this@LoginActivity, "Role not found", Toast.LENGTH_LONG).show()
 
                                     } else {
 
@@ -86,8 +86,7 @@ class LoginActivity : AppCompatActivity() {
                                             startActivity(intent)
                                             finish()
 
-                                        } else if (normalizedRole == "RESPONSABLE" ||
-                                            normalizedRole == "RESPONSABLE") {
+                                        } else if (normalizedRole == "RESPONSABLE") {
 
                                             Toast.makeText(this@LoginActivity, "Login successful!", Toast.LENGTH_SHORT).show()
 
@@ -112,7 +111,7 @@ class LoginActivity : AppCompatActivity() {
 
                                 val error = response.errorBody()?.string()
 
-                                Toast.makeText(this@LoginActivity, "Login failed: ${response.code()} $error", Toast.LENGTH_LONG).show()
+                                Toast.makeText(this@LoginActivity, "mot de passe ou nom d'utilisateur incorrecte: $error", Toast.LENGTH_LONG).show()
                             }
                         }
 
